@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+    <section class="min-h-screen bg-black flex items-center justify-center">
+      <div
+        class="flex items-center justify-center w-full gap-6 count-down-main"
+      >
+        <div class="timer">
+          <div
+            class="pr-1.5 pl-2 relative bg-transparent w-max before:contents-[''] before:absolute before:h-full before:w-0.5 before:top-0 before:left-1/2 before:-translate-x-1/2 before:bg-transparent before:z-10"
+          >
+            <h3
+              class="countdown-element days font-manrope font-semibold text-6xl text-white tracking-[8px] min-w-[140px] text-center relative z-20"
+            ></h3>
+          </div>
+          <p class="text-lg font-normal text-gray-100 mt-2 text-center w-full">
+            days
+          </p>
+        </div>
+        <div class="timer">
+          <div
+            class="pr-1.5 pl-2 relative bg-transparent w-max before:contents-[''] before:absolute before:h-full before:w-0.5 before:top-0 before:left-1/2 before:-translate-x-1/2 before:bg-transparent before:z-10"
+          >
+            <h3
+              class="countdown-element hours font-manrope font-semibold text-6xl text-white tracking-[8px] min-w-[140px] text-center relative z-20"
+            ></h3>
+          </div>
+          <p class="text-lg font-normal text-gray-100 mt-2 text-center w-full">
+            hours
+          </p>
+        </div>
+        <div class="timer">
+          <div
+            class="pr-1.5 pl-2 relative bg-transparent w-max before:contents-[''] before:absolute before:h-full before:w-0.5 before:top-0 before:left-1/2 before:-translate-x-1/2 before:bg-transparent before:z-10"
+          >
+            <h3
+              class="countdown-element minutes font-manrope font-semibold text-6xl text-white tracking-[8px] min-w-[140px] text-center relative z-20"
+            ></h3>
+          </div>
+          <p class="text-lg font-normal text-gray-100 mt-2 text-center w-full">
+            minutes
+          </p>
+        </div>
+        <div class="timer">
+          <div
+            class="pr-1.5 pl-2 relative bg-transparent w-max before:contents-[''] before:absolute before:h-full before:w-0.5 before:top-0 before:left-1/2 before:-translate-x-1/2 before:bg-transparent before:z-10"
+          >
+            <h3
+              class="countdown-element seconds font-manrope font-semibold text-6xl text-white tracking-[8px] min-w-[140px] text-center relative z-20"
+            ></h3>
+          </div>
+          <p class="text-lg font-normal text-gray-100 mt-2 text-center w-full">
+            seconds
+          </p>
+        </div>
+      </div>
+    </section>
+    <script>
+      // count-down timer
+      let dest = new Date("Mar 23, 2026 10:00:00").getTime();
+      let x = setInterval(function () {
+        let now = new Date().getTime();
+        let diff = dest - now;
+
+        // Check if the countdown has reached zero or negative
+        if (diff <= 0) {
+          clearInterval(x); // Stop the countdown
+          return; // Exit the function
+        }
+
+        let days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        let hours = Math.floor(
+          (diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+        );
+        let minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        let seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        if (days < 10) {
+          days = `0${days}`;
+        }
+        if (hours < 10) {
+          hours = `0${hours}`;
+        }
+        if (minutes < 10) {
+          minutes = `0${minutes}`;
+        }
+        if (seconds < 10) {
+          seconds = `0${seconds}`;
+        }
+
+        // Get elements by class name
+        let countdownElements =
+          document.getElementsByClassName("countdown-element");
+
+        // Loop through the elements and update their content
+        for (let i = 0; i < countdownElements.length; i++) {
+          let className = countdownElements[i].classList[1]; // Get the second class name
+          switch (className) {
+            case "days":
+              countdownElements[i].innerHTML = days;
+              break;
+            case "hours":
+              countdownElements[i].innerHTML = hours;
+              break;
+            case "minutes":
+              countdownElements[i].innerHTML = minutes;
+              break;
+            case "seconds":
+              countdownElements[i].innerHTML = seconds;
+              break;
+            default:
+              break;
+          }
+        }
+      }, 1000);
+    </script>
+  </body>
+</html>
